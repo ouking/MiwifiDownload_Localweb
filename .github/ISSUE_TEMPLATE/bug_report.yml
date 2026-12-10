@@ -1,0 +1,96 @@
+name: 缺陷报告 / Bug Report
+description: 报告一个可复现的问题
+title: "[Bug] "
+labels: bug
+assignees: ''
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你发现问题！请尽量填全下面的信息，这能大幅加快定位速度。
+
+        > ⚠️ **提交日志前请先检查**：日志里可能含有你的 IP 地址、路由器名称等环境信息，
+        > 必要时请打码后再粘贴。
+
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本
+      description: Release 标签，或 git commit hash
+      placeholder: v1.0.0 / a1b2c3d
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      description: 例如 Windows 11 家庭版 23H2
+      placeholder: Windows 11 家庭版 23H2
+    validations:
+      required: true
+
+  - type: input
+    id: router
+    attributes:
+      label: 路由器型号与固件版本
+      description: 页面顶部会显示，例如 R1D · 2.26.6
+      placeholder: R1D · 2.26.6
+
+  - type: dropdown
+    id: node
+    attributes:
+      label: 使用的是哪个版本
+      options:
+        - 自包含版（内置 Node 运行时）
+        - 轻量版（自备 Node 18+）
+        - 源码直接运行 node server.js
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 一步步描述如何触发这个问题
+      placeholder: |
+        1. 双击 start.bat
+        2. 点击「🔑 获取 stok」
+        3. 输入管理密码后...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 你认为应该发生什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 实际发生了什么，附上完整报错信息
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      description: |
+        页面底部「运行日志」卡片 → 点「⧉ 复制」或「💾 导出」获取。
+        请粘贴与问题相关的片段即可。
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已确认日志中没有未打码的敏感信息
+          required: true
+        - label: 我已搜索过现有 Issue，确认没有相同问题

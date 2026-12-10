@@ -1,0 +1,45 @@
+name: 功能建议 / Feature Request
+description: 提出一个新功能或改进想法
+title: "[Feature] "
+labels: enhancement
+assignees: ''
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你的建议！请描述清楚想要的功能和使用场景。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前遇到的问题
+      description: 现在你遇到什么不方便的地方？
+      placeholder: 现在每次换设备都要手动去浏览器翻地址栏找 stok...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的解决方案
+      description: 你希望怎么解决？
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 你考虑过的其它方案
+      description: 可选
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 范围确认
+      options:
+        - label: |
+            这个改动属于「局域网下载任务管理」范畴，与云端中转 / 小米账号登录无关
+          required: true
+        - label: |
+            该改动不引入新的第三方运行时依赖

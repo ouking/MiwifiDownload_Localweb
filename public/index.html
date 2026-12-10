@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>localMiwifi · 局域网下载助手</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff6900'/><rect x='20' y='30' width='60' height='40' rx='6' fill='none' stroke='white' stroke-width='6'/><circle cx='35' cy='45' r='4' fill='white'/><circle cx='50' cy='45' r='4' fill='white'/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M6 10h.01M10 10h.01"/>
+            <path d="M8 14h8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>localMiwifi</h1>
+          <span>小米路由器 · 局域网下载助手</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="mode-badge">
+          <span class="dot"></span> 局域网直连模式
+        </span>
+        <a class="switch-link" href="http://localhost:7789" title="切换到联网中转版">切换到 NetMiwifi →</a>
+      </div>
+    </header>
+
+    <!-- 自检指示条：一眼看出后端是否可达 -->
+    <div class="selfcheck" id="selfCheck">
+      <span class="sc-dot" id="scDot"></span>
+      <span class="sc-text" id="scText">正在检查服务连接…</span>
+      <span class="sc-addr" id="scAddr"></span>
+    </div>
+
+    <main class="main">
+      <!-- 连接配置卡片 -->
+      <section class="card config-card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step-num">1</span>
+            <h2>路由器连接</h2>
+          </div>
+          <button class="link-btn" id="helpToggle" type="button">如何获取 stok？</button>
+        </div>
+
+        <div class="config-grid">
+          <div class="field">
+            <label for="routerHost">小米 WiFi 地址 <button class="inline-setting" id="settingsBtn" type="button" title="网段设置">⚙ 设置</button></label>
+            <div class="input-with-action">
+              <input type="text" id="routerHost" value="192.168.31.1" placeholder="自动识别中…" />
+              <button class="mini-btn" id="pingBtn" type="button">测试连接</button>
+            </div>
+            <small id="netHint">正在自动识别本机网段…</small>
+          </div>
+          <div class="field field-grow">
+            <label for="stok">访问令牌 stok <button class="inline-setting" id="findStokBtn" type="button" title="从浏览器历史自动提取">🧲 从历史提取</button></label>
+            <div class="input-with-action">
+              <input type="text" id="stok" placeholder="点「🔑 获取 stok」用管理密码一键获取，或粘贴 32 位 stok" />
+              <button class="primary-btn btn-inline" id="getStokBtn" type="button">🔑 获取 stok</button>
+            </div>
+            <div class="stok-actions">
+              <button class="mini-btn" id="testStokBtn" type="button">🩺 测试该 stok</button>
+              <button class="mini-btn" id="openRouterBtn" type="button">🔗 打开后台取 stok</button>
+            </div>
+            <small id="stokHint">点「🔑 获取 stok」弹窗输入路由器管理密码，登录成功后自动填好；也可点「🔗 打开后台取 stok」手动登录后复制地址栏整条 URL 粘贴到这里。</small>
+            <div class="stok-test" id="stokTestResult" hidden></div>
+          </div>
+        </div>
+
+        <!-- 网段设置面板 -->
+        <div class="settings-box" id="settingsBox" hidden>
+          <div class="settings-head">
+            <strong>⚙ 小米 WiFi 地址设置</strong>
+            <button class="link-btn" id="closeSettings" type="button">关闭</button>
+          </div>
+          <p class="settings-desc">自动识别本机网段并把最后一段设为 <code>.1</code>。若识别不对，可直接修改或粘贴 <code>miwifi.com</code>。</p>
+          <div class="candidate-list" id="candidateList">检测中…</div>
+          <div class="settings-row">
+            <input type="text" id="customHost" placeholder="手动输入地址，如 192.168.31.1 或 miwifi.com" />
+            <button class="mini-btn" id="applyHost" type="button">应用</button>
+          </div>
+          <button class="primary-btn" id="rescanBtn" type="button">↻ 重新扫描网段</button>
+          <p class="settings-desc" style="margin-top:10px">扫描会逐个探测候选地址，只有真正响应小米路由器的候选才会标 ✓。虚拟网卡（Hyper-V / VMware / Docker / VPN 等）会被自动降权。</p>
+        </div>
+
+        <div class="ping-result" id="pingResult" hidden></div>
+
+        <!-- 管理密码弹窗：换设备时最省事的一条路（点「🔑 获取 stok」唤起） -->
+        <div class="modal-mask" id="stokModal" hidden>
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stokModalTitle">
+            <div class="modal-head">
+              <strong id="stokModalTitle">🔑 用管理密码获取 stok</strong>
+              <button class="modal-close" id="closeStokModal" type="button" title="关闭">×</button>
+            </div>
+            <div class="modal-body">
+              <p class="modal-desc">
+                输入<strong>小米路由器的管理密码</strong>，工具会自己登录后台并取回访问令牌，
+                登录成功后自动填入上方的 stok 输入框。
+              </p>
+              <div class="modal-target">
+                目标路由器：<code id="modalHost">192.168.31.1</code>
+                <span id="modalHostHint" class="modal-host-hint"></span>
+              </div>
+              <label class="modal-label" for="routerPwd">管理密码</label>
+              <input type="password" id="routerPwd" placeholder="请输入路由器管理密码" autocomplete="off" />
+              <p class="modal-note">
+                🔒 密码只在内存里参与一次哈希运算，<strong>不会保存、不会写进日志、不会上传到任何地方</strong>。
+              </p>
+              <div class="modal-msg" id="pwdLoginHint"></div>
+            </div>
+            <div class="modal-foot">
+              <button class="mini-btn" id="cancelStokModal" type="button">取消</button>
+              <button class="primary-btn" id="pwdLoginBtn" type="button">登录并获取 stok</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-box" id="helpBox" hidden>
+          <ol>
+            <li><b>最省事：</b>点「🔑 获取 stok」→ 弹窗里输入路由器管理密码 → 工具自动登录后台并把 stok 填好。</li>
+            <li><b>手动法：</b>点「🔗 打开后台取 stok」，浏览器打开 <code id="helpHost">http://192.168.31.1</code>，用管理密码登录。</li>
+            <li>登录后地址栏会出现类似 <code>.../cgi-bin/luci/;stok=<b>abcdef0123...</b>/web/home</code>，<b>把整条 URL 复制下来</b>粘贴回 stok 输入框——地址和 stok 会自动填好并校验。</li>
+            <li>填好后点「🩺 测试该 stok」确认它确实有效，再去添加下载任务。</li>
+          </ol>
+          <p class="tip">也可以点「🧲 从历史提取」，工具会从本机浏览器的历史记录里自动提取（支持 Edge / Chrome / Firefox / 360 / QQ 等）。stok 会随登录会话失效，失效后工具会自动换新的；实在取不到时重新登录一次后台即可。所有请求都在你本机发出，stok 不会上传任何服务器。</p>
+        </div>
+
+        <details class="advanced">
+          <summary>高级设置（API 操作码校准）</summary>
+          <div class="advanced-body">
+            <p class="adv-note">✅ 已实测校准（R1D 固件 2.26.6）：添加下载任务用 <code>api=520</code>，参数名是 <code>urls</code>（复数）与 <code>pathForUserData</code>（相对用户数据盘目录）。查询任务列表 <code>api=503</code>，查单任务 <code>api=515+ids</code>。</p>
+            <button class="mini-btn" id="probeApiBtn" type="button">🔍 探测本机可用的 API 操作码</button>
+            <button class="mini-btn" id="engineStatusBtn" type="button">⚙ 检查下载引擎状态</button>
+            <pre class="probe-out" id="probeOut" hidden></pre>
+            <div class="config-grid">
+              <div class="field">
+                <label for="apiPath">接口路径</label>
+                <input type="text" id="apiPath" value="xqdatacenter/request" />
+              </div>
+              <div class="field">
+                <label for="pathValue">保存目录（相对用户数据盘，留空=默认「下载」）</label>
+                <input type="text" id="pathValue" value="" placeholder="如 mydir → /userdisk/data/data/mydir" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="payloadTemplate">payload 模板（{url} 与 {path} 为占位符）</label>
+              <textarea id="payloadTemplate" rows="3" spellcheck="false">{"api": 520, "urls": "{url}", "pathForUserData": "{path}"}</textarea>
+            </div>
+            <p class="adv-note">默认模板即实测可用版本。修改时注意 <code>urls</code> 不能写成 <code>url</code>，否则会返回 <code>parameter missing</code>。</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 批量链接卡片 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step-num">2</span>
+            <h2>批量添加下载链接</h2>
+          </div>
+          <span class="counter" id="linkCounter">0 / 10 个链接</span>
+        </div>
+
+        <div class="field">
+          <label for="linkInput">下载链接（每行一个，最多 10 个）</label>
+          <textarea id="linkInput" maxlength="5000" rows="7" spellcheck="false"
+            placeholder="http://example.com/file.zip&#10;https://example.com/movie.mp4&#10;magnet:?xt=urn:btih:..."></textarea>
+          <div class="textarea-meta">
+            <span id="charCount">0 / 5000 字</span>
+            <button class="link-btn" id="clearLinks" type="button">清空</button>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="skipInvalid" checked />
+            <span>自动忽略空行和无效链接</span>
+          </label>
+          <button class="primary-btn" id="addBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            添加到路由器
+          </button>
+        </div>
+
+        <!-- 结果统计 -->
+        <div class="notice-bar" id="noticeBar" hidden>
+          <span class="notice-icon">⚠</span>
+          <div class="notice-body">
+            <div class="notice-title" id="noticeTitle"></div>
+            <div class="notice-hint" id="noticeHint"></div>
+          </div>
+          <button class="notice-close" id="noticeClose" type="button" title="关闭">×</button>
+        </div>
+        <div class="result-box" id="resultBox" hidden>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-num" id="statParsed">0</div>
+              <div class="stat-label">文本框中新增任务</div>
+            </div>
+            <div class="stat-card stat-success">
+              <div class="stat-num" id="statSuccess">0</div>
+              <div class="stat-label">成功上传下载链接</div>
+            </div>
+            <div class="stat-card stat-fail">
+              <div class="stat-num" id="statFail">0</div>
+              <div class="stat-label">添加失败</div>
+            </div>
+          </div>
+          <div class="result-list" id="resultList"></div>
+        </div>
+      </section>
+
+      <!-- 路由器任务管理卡片 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step-num">3</span>
+            <h2>路由器任务管理</h2>
+          </div>
+          <button class="mini-btn" id="refreshTasksBtn" type="button">↻ 刷新任务</button>
+        </div>
+        <p class="tip-inline">查看路由器上正在下载 / 已完成的任务，可直接删除误加的任务。</p>
+        <div class="task-list" id="taskList"><p class="task-empty">点「刷新任务」加载列表</p></div>
+      </section>
+
+      <!-- 种子上传卡片 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step-num">4</span>
+            <h2>上传种子文件</h2>
+          </div>
+          <span class="counter">每次 1 个 .torrent</span>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="torrentFile" accept=".torrent,application/x-bittorrent" hidden />
+          <div class="upload-placeholder" id="uploadPlaceholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            <p>点击选择或拖入一个 <b>.torrent</b> 种子文件</p>
+            <span>一次仅可上传 1 个文件</span>
+          </div>
+          <div class="file-picked" id="filePicked" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+            </svg>
+            <div class="file-info">
+              <strong id="pickedName"></strong>
+              <span id="pickedSize"></span>
+            </div>
+            <button class="link-btn" id="removeFile" type="button">移除</button>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <span class="upload-hint">种子会上传到路由器的下载目录并开始任务</span>
+          <button class="primary-btn" id="uploadBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            上传种子
+          </button>
+        </div>
+        <div class="upload-result" id="uploadResult" hidden></div>
+      </section>
+
+      <!-- 运行日志卡片 -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="step-num">5</span>
+            <h2>运行日志</h2>
+          </div>
+          <div class="log-toolbar">
+            <button class="mini-btn" id="logToggleBtn" type="button">▼ 展开</button>
+            <button class="mini-btn" id="logRefreshBtn" type="button">↻ 拉取服务端日志</button>
+            <button class="mini-btn" id="logCopyBtn" type="button">⧉ 复制</button>
+            <button class="mini-btn" id="logSaveBtn" type="button">💾 导出</button>
+          </div>
+        </div>
+        <p class="tip-inline">
+          页面的每一步操作都会记录在这里，并同步写入服务端 <code>logs\server.log</code>。
+          下次修改或排障时，把这段日志发出来即可还原当时的现场。
+        </p>
+        <div class="log-panel" id="logPanel">
+          <div class="log-line" data-lv="INFO"><span class="lg-time">--:--:--</span><span class="lg-lv">INFO</span><span class="lg-msg">日志面板就绪，等待操作…</span></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>localMiwifi · 局域网直连，无需小米账号</span>
+        <span id="serverAddr"></span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 全局提示 -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

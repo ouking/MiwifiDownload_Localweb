@@ -1,0 +1,20 @@
+name: ❓ 其它问题
+description: 不属于缺陷报告或功能建议的问题
+title: ''
+labels: ''
+assignees: ''
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提问、讨论、翻译请求等，都可以在这里提。
+
+        > 如果你是要报告缺陷或提功能建议，请改用对应的模板，能帮我们更快定位问题。
+
+  - type: textarea
+    id: content
+    attributes:
+      label: 内容
+    validations:
+      required: true
