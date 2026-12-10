@@ -58,8 +58,8 @@
 需要 Node.js 18+（[下载](https://nodejs.org)）。**无需 `npm install`。**
 
 ```bash
-git clone https://github.com/<owner>/<repo>.git
-cd <repo>
+git clone https://github.com/ouking/MiwifiDownload_Localweb.git
+cd MiwifiDownload_Localweb
 node server.js
 ```
 

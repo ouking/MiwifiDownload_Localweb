@@ -75,4 +75,3 @@
 - 仅在部分小米机型上验证过（R1D / 2.26.6 实测），其他机型可能需要调整接口码。
 
 [V01.001.0001]: https://github.com/ouking/MiwifiDownload_Localweb/releases/tag/V01.001.0001
-[1.0.0]: https://github.com/ouking/MiwifiDownload_Localweb/releases/tag/v1.0.0
