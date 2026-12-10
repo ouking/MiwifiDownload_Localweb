@@ -1,6 +1,6 @@
 <div align="center">
 
-# MiWiFi Downloader
+# MiwifiDownload_Localweb
 
 **在局域网内给小米路由器批量添加下载任务 —— 不需要小米账号，不需要云端。**
 
@@ -36,8 +36,8 @@
 
 ### 方式一：下载发行版（推荐）
 
-1. 前往 **[Releases](../../releases)**，下载 `MiWiFi-Downloader.zip`（自包含，32 MB）
-   或 `MiWiFi-Downloader-Lite.zip`（80 KB，需自备 Node.js 18+）
+1. 前往 **[Releases](../../releases)**，下载 `MiwifiDownload_Localweb.zip`（自包含，32 MB）
+   或 `MiwifiDownload_Localweb-Lite.zip`（80 KB，需自备 Node.js 18+）
 2. 解压到任意目录（**路径里有中文、有空格都没关系**）
 3. 双击 **`start.bat`** —— 只需要这一个文件
 4. 浏览器会自动打开 `http://localhost:7788`
@@ -231,7 +231,7 @@ stok 输入框下方有 **「🩺 测试该 stok」** 按钮，点一下会立�
 
 ## 许可证
 
-[MIT](LICENSE) © MiWiFi-Downloader Contributors
+[MIT](LICENSE) © MiwifiDownload_Localweb Contributors
 
 内置的 Node.js 运行时来自 [Node.js](https://nodejs.org) 官方发行版，
 遵循其独立的 MIT 许可证（文本随包附带于 `runtime/LICENSE`）。

@@ -8,7 +8,7 @@
 
 ### 1. 非官方项目
 
-本项目（MiWiFi-Downloader / localMiwifi）是一个**个人开发的第三方工具**，
+本项目（MiwifiDownload_Localweb / localMiwifi）是一个**个人开发的第三方工具**，
 与小米科技（Xiaomi Communications Co., Ltd.）没有任何隶属、授权、合作或背书关系。
 
 本项目使用的所有接口均为**小米路由器固件中的本地私有接口**，属于未公开文档的
@@ -74,7 +74,7 @@
 
 ### 1. Unofficial project
 
-MiWiFi-Downloader is an **independent, community-developed tool**. It is not
+MiwifiDownload_Localweb is an **independent, community-developed tool**. It is not
 affiliated with, authorized by, sponsored by, or endorsed by Xiaomi
 Communications Co., Ltd.
 

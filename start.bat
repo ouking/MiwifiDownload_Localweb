@@ -1,5 +1,5 @@
 @echo off
-title MiWiFi Downloader - LAN Download Assistant
+title MiwifiDownload_Localweb - LAN Download Assistant
 cd /d "%~dp0"
 
 REM Switch the console to UTF-8 so that the Chinese text read from the
@@ -9,7 +9,7 @@ REM never corrupt the script.
 chcp 65001 >nul 2>&1
 
 REM ============================================================
-REM  MiWiFi Downloader - one-click launcher
+REM  MiwifiDownload_Localweb - one-click launcher
 REM  NOTE: this file is intentionally ASCII-only so it runs
 REM        correctly on any Windows locale / code page.
 REM        Chinese guidance is printed by the Node.js app itself.
@@ -17,7 +17,7 @@ REM ============================================================
 
 echo.
 echo  ============================================================
-echo    MiWiFi Downloader - LAN Download Assistant
+echo    MiwifiDownload_Localweb - LAN Download Assistant
 echo  ============================================================
 echo.
 
@@ -153,7 +153,7 @@ REM ------------------------------------------------------------
 REM  3. Windows Firewall rule (allow other LAN devices)
 REM ------------------------------------------------------------
 echo  [*] Checking Windows Firewall...
-set "FW_RULE=MiWiFi Downloader %PORT%"
+set "FW_RULE=MiwifiDownload_Localweb %PORT%"
 REM NOTE: "netsh ... show rule" returns 1 both when the rule does not
 REM       exist and when netsh itself is unavailable, so the two cases
 REM       cannot be told apart from the exit code alone. The presence of
@@ -193,7 +193,7 @@ REM and the entry script are referenced by relative path. This is on
 REM purpose: a quoted absolute path that contains spaces is ambiguous
 REM for both "start" and "for /f", and the bundled runtime lives inside
 REM this folder, whose name very often contains spaces.
-start "MiWiFi Server" /min "%NODE_EXE%" server.js
+start "MiwifiDownload_Localweb Server" /min "%NODE_EXE%" server.js
 
 REM Wait for the port to answer. The helper polls the port itself, so the
 REM loop no longer depends on "ping" (which also lives in System32).

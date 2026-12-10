@@ -1,12 +1,12 @@
 @echo off
-title Stop MiWiFi Downloader
+title Stop MiwifiDownload_Localweb
 cd /d "%~dp0"
 
 REM ASCII-only on purpose (see start.bat for details).
 
 echo.
 echo  ============================================================
-echo    Stop MiWiFi Downloader
+echo    Stop MiwifiDownload_Localweb
 echo  ============================================================
 echo.
 
@@ -101,7 +101,7 @@ if "%FOUND%"=="1" (
 REM Clean up the firewall rule. netsh.exe also lives in System32, so the
 REM failure is ignored on purpose: the rule is harmless without it and
 REM is removed again on the next stop.
-netsh advfirewall firewall delete rule name="MiWiFi Downloader %PORT%" >nul 2>&1
+netsh advfirewall firewall delete rule name="MiwifiDownload_Localweb %PORT%" >nul 2>&1
 
 echo.
 exit /b 0

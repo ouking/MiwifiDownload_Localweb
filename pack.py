@@ -23,7 +23,7 @@ import sys
 import zipfile
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-PKG_NAME = "MiWiFi-Downloader"
+PKG_NAME = "MiwifiDownload_Localweb"
 
 # 只打包这些
 INCLUDE_FILES = [
