@@ -1,10 +1,10 @@
 # 更新日志（Changelog）
 
 本文件记录本项目的 notable changes。
-格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
-版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+版本号采用 `V主版本.次版本.修订号` 格式（如 `V01.001.0001`）。
 
-## [未发布]
+## [V01.001.0001] - 2026-12-10
 
 ### 新增
 
@@ -74,5 +74,5 @@
 - 路由器后台连续 4 次密码错误会锁定登录，工具限制单次会话最多尝试 3 次。
 - 仅在部分小米机型上验证过（R1D / 2.26.6 实测），其他机型可能需要调整接口码。
 
-[未发布]: https://github.com/<owner>/<repo>/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/<owner>/<repo>/releases/tag/v1.0.0
+[V01.001.0001]: https://github.com/ouking/MiwifiDownload_Localweb/releases/tag/V01.001.0001
+[1.0.0]: https://github.com/ouking/MiwifiDownload_Localweb/releases/tag/v1.0.0
